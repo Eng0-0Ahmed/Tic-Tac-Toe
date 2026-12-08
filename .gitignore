@@ -1,3 +1,5 @@
 .vscode
 *.exe
 TEAM.txt
+*pdf
+*.rar

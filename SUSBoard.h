@@ -8,7 +8,7 @@ private:
     static constexpr char BLANK = ' ';
     int counter_player_1 = 0;
     int counter_player_2 = 0;
-    int count_sus_through(int x, int y) const;
+    int count_sus_through() const;
 public:
     SUSBoard();
     bool update_board(const bgf::Move<char>& move) override;

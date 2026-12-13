@@ -2,11 +2,11 @@
 
 #include "BoardGame_Framework.h"
 
-class SUSBoard: public bgf::Board <char>{
+class FourInRowBoard: public bgf::Board <char>{
 private:
     static constexpr char BLANK = ' ';
 public:
-    SUSBoard();
+    FourInRowBoard();
     bool update_board(const bgf::Move<char>& move) override;
     bool undo_move(const bgf::Move<char>& move) override;
     bool is_win(const bgf::Player<char>& player) const override;

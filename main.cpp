@@ -6,6 +6,9 @@
 #include "NumericalUI.h"
 #include "MemoryBoard.h"
 #include "MemoryConsoleUI.h"
+#include "SUSBoard.h"
+#include "SUSBoardUI.h"
+
 
 using namespace std;
 using namespace bgf;
@@ -27,6 +30,15 @@ void play_memory()
 	game.run();
 }
 
+void play_sus()
+{
+	auto ui = make_shared<SUSBoardUI>();
+	auto board = make_shared<SUSBoard>();
+	auto players =ui->setup_players();
+	GameEngine<char> game(board, players, ui);
+	game.run();
+}
+
 int main()
 {
 	string choice;
@@ -37,6 +49,7 @@ int main()
         cout << "=================================\n";
         cout << "1. Numerical Tic-Tac-Toe\n";
         cout << "2. Memory Tic-Tac-Toe\n";
+        cout << "3. SUS Tic-Tac-Toe\n";
         cout << "0. Exit\n";
         cout << "Choose a game: ";
         cin >> choice;
@@ -45,6 +58,9 @@ int main()
         }
         else if (choice == "2") {
             play_memory();
+        }
+        else if (choice == "3") {
+            play_sus();
         }
         else if (choice == "0") {
             cout << "Goodbye!\n";

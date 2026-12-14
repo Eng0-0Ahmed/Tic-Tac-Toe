@@ -8,6 +8,8 @@
 #include "MemoryConsoleUI.h"
 #include "SUSBoard.h"
 #include "SUSBoardUI.h"
+#include "FourInRowBoard.h"
+#include "FourInRowBoardUI.h"
 
 
 using namespace std;
@@ -39,6 +41,15 @@ void play_sus()
 	game.run();
 }
 
+void play_four_in_row()
+{
+	auto ui = make_shared<FourInRowBoardUI>();
+	auto board = make_shared<FourInRowBoard>();
+	auto players =ui->setup_players();
+	GameEngine<char> game(board, players, ui);
+	game.run();
+}
+
 int main()
 {
 	string choice;
@@ -50,6 +61,7 @@ int main()
         cout << "1. Numerical Tic-Tac-Toe\n";
         cout << "2. Memory Tic-Tac-Toe\n";
         cout << "3. SUS Tic-Tac-Toe\n";
+        cout << "4. FourInRow Tic-Tac-Toe\n";
         cout << "0. Exit\n";
         cout << "Choose a game: ";
         cin >> choice;
@@ -61,6 +73,9 @@ int main()
         }
         else if (choice == "3") {
             play_sus();
+        }
+        else if (choice == "4"){
+            play_four_in_row();
         }
         else if (choice == "0") {
             cout << "Goodbye!\n";

@@ -94,12 +94,6 @@ bool FourInRowBoard::is_win(const bgf::Player<char>& player) const {
     return false;
 }
 
-bool FourInRowBoard::is_lose(const bgf::Player<char>& player) const{
-    if (is_win(player)){
-        return true;
-    }
-    return false;
-}
 bool FourInRowBoard::is_draw(const bgf::Player<char>& player) const{
     if (!is_win(player) && n_moves == 42){
         return true;

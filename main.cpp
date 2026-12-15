@@ -10,6 +10,10 @@
 #include "SUSBoardUI.h"
 #include "FourInRowBoard.h"
 #include "FourInRowBoardUI.h"
+#include "MisereBoard.h"
+#include "MisereBoardUI.h"
+#include "DiamondBoard.h"
+#include "DiamondBoardUI.h"
 
 
 using namespace std;
@@ -49,6 +53,23 @@ void play_four_in_row()
 	GameEngine<char> game(board, players, ui);
 	game.run();
 }
+void play_diamond()
+{
+	auto ui = make_shared<DiamondBoardUI>();
+	auto board = make_shared<DiamondBoard>();
+	auto players =ui->setup_players();
+	GameEngine<char> game(board, players, ui);
+	game.run();
+}
+void play_misere()
+{
+	auto ui = make_shared<MisereBoardUI>();
+	auto board = make_shared<MisereBoard>();
+	auto players =ui->setup_players();
+	GameEngine<char> game(board, players, ui);
+	game.run();
+}
+
 
 int main()
 {
@@ -62,6 +83,8 @@ int main()
         cout << "2. Memory Tic-Tac-Toe\n";
         cout << "3. SUS Tic-Tac-Toe\n";
         cout << "4. FourInRow Tic-Tac-Toe\n";
+        cout << "5. Diamond Tic-Tac-Toe\n";
+        cout << "6. Misere Tic-Tac-Toe\n";
         cout << "0. Exit\n";
         cout << "Choose a game: ";
         cin >> choice;
@@ -76,6 +99,12 @@ int main()
         }
         else if (choice == "4"){
             play_four_in_row();
+        }
+        else if (choice == "5"){
+            play_diamond();
+        }
+        else if (choice == "6"){
+            play_misere();
         }
         else if (choice == "0") {
             cout << "Goodbye!\n";

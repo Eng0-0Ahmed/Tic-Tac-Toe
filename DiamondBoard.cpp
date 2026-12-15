@@ -2,13 +2,10 @@
 #include <cstdlib>
 using namespace std;
 
-// The diamond lives inside a 7x7 grid. A cell is playable only if it is
-// within distance 3 of the center (3,3). This gives 25 playable cells.
 static bool inside_diamond(int r, int c) {
     return abs(r - 3) + abs(c - 3) <= 3;
 }
 
-// ' ' = outside the diamond, '.' = empty playable cell
 DiamondBoard::DiamondBoard() : bgf::Board<char>(7, 7, ' ') {
     for (int i = 0; i < 7; i++) {
         for (int j = 0; j < 7; j++) {
@@ -52,8 +49,6 @@ bool DiamondBoard::undo_move(const bgf::Move<char>& move) {
     return true;
 }
 
-// Is there a straight run of 'length' cells, all equal to sym,
-// going in direction (dr, dc) from any starting cell?
 bool DiamondBoard::has_run(char sym, int length, int dr, int dc) const {
     for (int i = 0; i < rows; i++) {
         for (int j = 0; j < columns; j++) {
@@ -74,9 +69,6 @@ bool DiamondBoard::has_run(char sym, int length, int dr, int dc) const {
     return false;
 }
 
-// Win = a line of 3 AND a line of 4 in two DIFFERENT directions.
-// Two lines in different directions can share at most one cell,
-// so the "share one common mark" rule is automatic.
 bool DiamondBoard::is_win(const bgf::Player<char>& player) const {
     char s = player.get_symbol();
     int dr[4] = { 0, 1, 1, 1 };

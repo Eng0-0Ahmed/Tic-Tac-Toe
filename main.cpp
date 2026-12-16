@@ -1,23 +1,33 @@
 #include <iostream>
 #include <string>
 #include <memory>
+#include "FiveByFiveBoard.h"
+#include "FiveByFiveUI.h"
+#include "WordBoard.h"
+#include "WordUI.h"
 #include "BoardGame_Framework.h"
 #include "NumericalBoard.h"
 #include "NumericalUI.h"
 #include "MemoryBoard.h"
 #include "MemoryConsoleUI.h"
-#include "SUSBoard.h"
-#include "SUSBoardUI.h"
-#include "FourInRowBoard.h"
-#include "FourInRowBoardUI.h"
-#include "MisereBoard.h"
-#include "MisereBoardUI.h"
-#include "DiamondBoard.h"
-#include "DiamondBoardUI.h"
-
 
 using namespace std;
 using namespace bgf;
+void play_five_by_five()
+{
+    auto ui = make_shared<FiveByFiveUI>();
+    auto board = make_shared<FiveByFiveBoard>();
+    auto players = ui->setup_players();
+    GameEngine<char> game(board, players, ui);
+    game.run();
+}
+void play_word() {
+    auto ui = make_shared<WordUI>();
+    auto board = make_shared<WordBoard>();
+    auto players = ui->setup_players();
+    GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
 void play_numerical()
 {
 	auto ui = make_shared<NumericalUI>();
@@ -36,41 +46,6 @@ void play_memory()
 	game.run();
 }
 
-void play_sus()
-{
-	auto ui = make_shared<SUSBoardUI>();
-	auto board = make_shared<SUSBoard>();
-	auto players =ui->setup_players();
-	GameEngine<char> game(board, players, ui);
-	game.run();
-}
-
-void play_four_in_row()
-{
-	auto ui = make_shared<FourInRowBoardUI>();
-	auto board = make_shared<FourInRowBoard>();
-	auto players =ui->setup_players();
-	GameEngine<char> game(board, players, ui);
-	game.run();
-}
-void play_diamond()
-{
-	auto ui = make_shared<DiamondBoardUI>();
-	auto board = make_shared<DiamondBoard>();
-	auto players =ui->setup_players();
-	GameEngine<char> game(board, players, ui);
-	game.run();
-}
-void play_misere()
-{
-	auto ui = make_shared<MisereBoardUI>();
-	auto board = make_shared<MisereBoard>();
-	auto players =ui->setup_players();
-	GameEngine<char> game(board, players, ui);
-	game.run();
-}
-
-
 int main()
 {
 	string choice;
@@ -81,10 +56,8 @@ int main()
         cout << "=================================\n";
         cout << "1. Numerical Tic-Tac-Toe\n";
         cout << "2. Memory Tic-Tac-Toe\n";
-        cout << "3. SUS Tic-Tac-Toe\n";
-        cout << "4. FourInRow Tic-Tac-Toe\n";
-        cout << "5. Diamond Tic-Tac-Toe\n";
-        cout << "6. Misere Tic-Tac-Toe\n";
+        cout << "3. 5x5 Tic-Tac-Toe\n";
+        cout << "4. Word Tic-Tac-Toe\n";
         cout << "0. Exit\n";
         cout << "Choose a game: ";
         cin >> choice;
@@ -95,16 +68,10 @@ int main()
             play_memory();
         }
         else if (choice == "3") {
-            play_sus();
+            play_five_by_five();
         }
-        else if (choice == "4"){
-            play_four_in_row();
-        }
-        else if (choice == "5"){
-            play_diamond();
-        }
-        else if (choice == "6"){
-            play_misere();
+        else if (choice == "4") {
+            play_word();
         }
         else if (choice == "0") {
             cout << "Goodbye!\n";

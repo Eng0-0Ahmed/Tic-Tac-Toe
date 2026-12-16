@@ -1,6 +1,10 @@
 #include <iostream>
 #include <string>
 #include <memory>
+#include "FourByFourBoard.h"
+#include "FourByFourBoardUI.h"
+#include "PyramidBoard.h"
+#include "PyramidBoardUI.h"
 #include "FiveByFiveBoard.h"
 #include "FiveByFiveUI.h"
 #include "WordBoard.h"
@@ -87,6 +91,23 @@ void play_misere()
 	GameEngine<char> game(board, players, ui);
 	game.run();
 }
+void play_four_by_four()
+{
+    auto ui = make_shared<FourByFourBoardUI>();
+    auto board = make_shared<FourByFourBoard>();
+    auto players = ui->setup_players();
+    GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_pyramid()
+{
+    auto ui = make_shared<PyramidBoardUI>();
+    auto board = make_shared<PyramidBoard>();
+    auto players = ui->setup_players();
+    GameEngine<char> game(board, players, ui);
+    game.run();
+}
 
 
 int main()
@@ -105,6 +126,8 @@ int main()
         cout << "6. Misere Tic-Tac-Toe\n";
         cout << "7. 5x5 Tic-Tac-Toe\n";
         cout << "8. Word Tic-Tac-Toe\n";
+        cout << "9. 4x4 Tic-Tac-Toe\n";
+        cout << "10. Pyramid Tic-Tac-Toe\n";
         cout << "0. Exit\n";
         cout << "Choose a game: ";
         cin >> choice;
@@ -113,8 +136,8 @@ int main()
         }
         else if (choice == "2") {
             play_memory();
-        }
-        if  (choice == "3"){
+        } 
+        else if  (choice == "3"){
             play_sus();
         }
         else if (choice == "4"){
@@ -131,6 +154,12 @@ int main()
         }
         else if (choice == "8") {
             play_word();
+        }
+        else if (choice == "9") {
+            play_four_by_four();
+        }
+        else if (choice == "10") {
+            play_pyramid();
         }
         else if (choice == "0") {
             cout << "Goodbye!\n";

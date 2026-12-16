@@ -22,6 +22,8 @@
 #include "MisereBoardUI.h"
 #include "DiamondBoard.h"
 #include "DiamondBoardUI.h"
+#include "InfinityBoard.h"
+#include "InfinityBoardUI.h"
 
 using namespace std;
 using namespace bgf;
@@ -108,6 +110,14 @@ void play_pyramid()
     GameEngine<char> game(board, players, ui);
     game.run();
 }
+void play_infinity()
+{
+    auto ui = make_shared<InfinityBoardUI>();
+    auto board = make_shared<InfinityBoard>();
+    auto players = ui->setup_players();
+    GameEngine<char> game(board, players, ui);
+    game.run();
+}
 
 
 int main()
@@ -128,6 +138,7 @@ int main()
         cout << "8. Word Tic-Tac-Toe\n";
         cout << "9. 4x4 Tic-Tac-Toe\n";
         cout << "10. Pyramid Tic-Tac-Toe\n";
+        cout << "11. Infinity Tic-Tac-Toe\n";
         cout << "0. Exit\n";
         cout << "Choose a game: ";
         cin >> choice;
@@ -160,6 +171,9 @@ int main()
         }
         else if (choice == "10") {
             play_pyramid();
+        }
+        else if (choice == "11") {
+            play_infinity();
         }
         else if (choice == "0") {
             cout << "Goodbye!\n";

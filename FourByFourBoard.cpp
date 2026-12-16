@@ -15,8 +15,8 @@ FourByFourBoard::FourByFourBoard() : bgf::Board<char>(4, 4, BLANK) {
 bool FourByFourBoard::update_board(const bgf::Move<char>& move) {
     if (!move.has_origin()) return false;
 
-    int from_x = move.get_from_x();
-    int from_y = move.get_from_y();
+    int from_x = move.get_from_x().value();
+    int from_y = move.get_from_y().value();
     int to_x = move.get_x();
     int to_y = move.get_y();
     char sym = move.get_symbol();
@@ -41,8 +41,8 @@ bool FourByFourBoard::update_board(const bgf::Move<char>& move) {
 bool FourByFourBoard::undo_move(const bgf::Move<char>& move) {
     if (!move.has_origin()) return false;
 
-    int from_x = move.get_from_x();
-    int from_y = move.get_from_y();
+    int from_x = move.get_from_x().value();
+    int from_y = move.get_from_y().value();
     int to_x = move.get_x();
     int to_y = move.get_y();
     char sym = move.get_symbol();
